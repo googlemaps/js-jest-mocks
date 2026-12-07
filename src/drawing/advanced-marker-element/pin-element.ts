@@ -23,12 +23,14 @@ export class PinElement
   extends HTMLElement
   implements google.maps.marker.PinElement
 {
-  public background?: string;
-  public borderColor?: string;
+  public background: string;
+  public borderColor: string;
   public element: HTMLElement;
-  public glyph?: string | Element | URL;
-  public glyphColor?: string;
-  public scale?: number;
+  public glyph: string | Element | URL;
+  public glyphColor: string;
+  public glyphSrc: URL | null;
+  public glyphText: string | null;
+  public scale: number;
 
   public addListener = jest
     .fn()

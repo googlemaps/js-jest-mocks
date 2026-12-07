@@ -41,3 +41,14 @@ test("registers mocks", () => {
   expect(mockInstances.get(PinElement)[0].borderColor).toBe("blue");
   expect(mockInstances.get(PinElement)[0].scale).toBe(2);
 });
+
+test("supports glyphSrc and glyphText", () => {
+  const pin = new google.maps.marker.PinElement();
+  const src = new URL("https://example.com/glyph.png");
+
+  pin.glyphSrc = src;
+  pin.glyphText = "A";
+
+  expect(pin.glyphSrc).toBe(src);
+  expect(pin.glyphText).toBe("A");
+});
