@@ -48,9 +48,7 @@ export class Data extends MVCObject implements google.maps.Data {
     .mockImplementation(
       (
         feature?:
-          | google.maps.Data.Feature
-          | null
-          | google.maps.Data.FeatureOptions
+          google.maps.Data.Feature | null | google.maps.Data.FeatureOptions
       ): google.maps.Data.Feature => {
         return null;
       }

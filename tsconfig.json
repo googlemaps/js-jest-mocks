@@ -8,7 +8,11 @@
     "esModuleInterop": true,
     "lib": ["DOM", "ESNext", "ES2019"],
     "target": "ES6",
-    "moduleResolution": "node"
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "types": ["google.maps", "jest"],
+    "strict": false,
+    "rootDir": "./src"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "./dist"]

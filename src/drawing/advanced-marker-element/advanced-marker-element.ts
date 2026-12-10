@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { MapsEventListener } from "../../maps/event/event";
 import { __registerMockInstance } from "../../registry";
 
