@@ -23,17 +23,41 @@ export class AdvancedMarkerElement
   extends HTMLElement
   implements google.maps.marker.AdvancedMarkerElement
 {
-  public collisionBehavior?: google.maps.CollisionBehavior;
-  public content?: Element;
-  public gmpDraggable?: boolean;
+  public anchorLeft: string | null;
+  public anchorTop: string | null;
+  public collisionBehavior: google.maps.CollisionBehavior;
+  public content: Element;
+  public gmpClickable: boolean;
+  public gmpDraggable: boolean;
   public element: HTMLElement;
-  public map?: google.maps.Map;
-  public position?:
+  public map: google.maps.Map;
+  public title: string;
+  public zIndex: number;
+
+  private _position?:
     | google.maps.LatLng
     | google.maps.LatLngLiteral
-    | google.maps.LatLngAltitudeLiteral;
-  public title: string;
-  public zIndex?: number;
+    | google.maps.LatLngAltitude
+    | google.maps.LatLngAltitudeLiteral
+    | null;
+
+  // The real getter always returns a LatLngAltitude. The mock returns the
+  // value as it was set, so existing assertions on `position` keep working.
+  public get position(): google.maps.LatLngAltitude | null {
+    return (this._position ?? null) as google.maps.LatLngAltitude | null;
+  }
+
+  public set position(
+    value:
+      | google.maps.LatLng
+      | google.maps.LatLngLiteral
+      | google.maps.LatLngAltitude
+      | google.maps.LatLngAltitudeLiteral
+      | null
+      | undefined
+  ) {
+    this._position = value;
+  }
 
   public addListener = jest
     .fn()
@@ -57,3 +81,5 @@ export class AdvancedMarkerElement
 }
 
 customElements.define("gmp-advanced-marker", AdvancedMarkerElement);
+
+AdvancedMarkerElement satisfies typeof google.maps.marker.AdvancedMarkerElement;
