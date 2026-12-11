@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { importLibrary } from "./import-library";
 import { LatLng, LatLngBounds } from "./maps/coordinates/latlng";
 import { LatLngAltitude } from "./maps/coordinates/latlngaltitude";
@@ -69,7 +67,7 @@ const initialize = function (): void {
   mockInstances.clearAll();
   importLibrary.mockClear();
 
-  (global as any).google = {
+  (globalThis as any).google = {
     maps: {
       importLibrary,
       ImageMapType: jest.fn(),

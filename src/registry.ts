@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export const MOCKS_REGISTRY = new Map<string, any[]>();
 
 type Constructable = { new (...args: any[]): unknown };

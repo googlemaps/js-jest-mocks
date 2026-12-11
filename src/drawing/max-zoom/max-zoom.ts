@@ -14,21 +14,21 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { __registerMockInstance } from "../../registry";
 
 export class MaxZoomService implements google.maps.MaxZoomService {
-  public getMaxZoomAtLatLng = jest.fn().mockImplementation(
-    (
-      latLng: google.maps.LatLng | google.maps.LatLngLiteral,
-      callback?: (maxZoomResult: google.maps.MaxZoomResult) => void
-    ): Promise<google.maps.MaxZoomResult> =>
-      // @ts-expect-error
-      Promise.resolve({
-        zoom: 0,
-      })
-  );
+  public getMaxZoomAtLatLng = jest
+    .fn()
+    .mockImplementation(
+      (
+        latLng: google.maps.LatLng | google.maps.LatLngLiteral,
+        callback?: (maxZoomResult: google.maps.MaxZoomResult) => void
+      ): Promise<google.maps.MaxZoomResult> =>
+        // @ts-expect-error
+        Promise.resolve({
+          zoom: 0,
+        })
+    );
 
   constructor() {
     __registerMockInstance(this.constructor, this);

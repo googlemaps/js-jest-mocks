@@ -113,8 +113,7 @@ export class Map_ extends MVCObject implements google.maps.Map {
     .mockImplementation(
       (
         latLngBounds:
-          | google.maps.LatLngBounds
-          | google.maps.LatLngBoundsLiteral,
+          google.maps.LatLngBounds | google.maps.LatLngBoundsLiteral,
         padding?: number | google.maps.Padding
       ): void => {
         return null;
