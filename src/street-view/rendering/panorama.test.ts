@@ -20,3 +20,13 @@ test("street view panorama is mocked", () => {
   initialize();
   expect(new google.maps.StreetViewPanorama(null)).toBeTruthy();
 });
+
+test("street view panorama returns a default point of view", () => {
+  initialize();
+  const panorama = new google.maps.StreetViewPanorama(
+    document.createElement("div")
+  );
+
+  expect(panorama.getPov()).toEqual({ heading: 0, pitch: 0 });
+  expect(panorama.getPhotographerPov()).toEqual({ heading: 0, pitch: 0 });
+});

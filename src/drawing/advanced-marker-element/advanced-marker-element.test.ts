@@ -45,3 +45,19 @@ test("registers mocks", () => {
 
   expect(mockInstances.get(AdvancedMarkerElement)[0].element).toBeDefined();
 });
+
+test("supports the current marker properties", () => {
+  const marker = new google.maps.marker.AdvancedMarkerElement();
+
+  expect(marker.position).toBeNull();
+
+  marker.position = { lat: 1, lng: 2, altitude: 3 };
+  marker.anchorLeft = "-50%";
+  marker.anchorTop = "-100%";
+  marker.gmpClickable = true;
+
+  expect(marker.position).toEqual({ lat: 1, lng: 2, altitude: 3 });
+  expect(marker.anchorLeft).toBe("-50%");
+  expect(marker.anchorTop).toBe("-100%");
+  expect(marker.gmpClickable).toBe(true);
+});

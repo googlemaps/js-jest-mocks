@@ -14,9 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { __registerMockInstance } from "../../registry";
 
 export class PlacesService implements google.maps.places.PlacesService {

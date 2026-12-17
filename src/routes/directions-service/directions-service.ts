@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { __registerMockInstance } from "../../registry";
 
 export class DirectionsService implements google.maps.DirectionsService {

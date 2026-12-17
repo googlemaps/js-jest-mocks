@@ -41,17 +41,19 @@ export class StreetViewPanorama
   public getPano = jest.fn().mockImplementation((): string => "pano");
   public getPhotographerPov = jest
     .fn()
-    .mockImplementation(
-      (): google.maps.StreetViewPov => ({ heading: 0, pitch: 0 })
-    );
+    .mockImplementation((): google.maps.StreetViewPov => ({
+      heading: 0,
+      pitch: 0,
+    }));
   public getPosition = jest
     .fn()
     .mockImplementation((): google.maps.LatLng | null => new LatLng(1, 1));
   public getPov = jest
     .fn()
-    .mockImplementation(
-      (): google.maps.StreetViewPov => ({ heading: 0, pitch: 0 })
-    );
+    .mockImplementation((): google.maps.StreetViewPov => ({
+      heading: 0,
+      pitch: 0,
+    }));
   public getStatus = jest
     .fn()
     .mockImplementation(
