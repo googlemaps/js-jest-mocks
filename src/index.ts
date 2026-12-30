@@ -18,6 +18,7 @@ import { importLibrary } from "./import-library";
 import { LatLng, LatLngBounds } from "./maps/coordinates/latlng";
 import { LatLngAltitude } from "./maps/coordinates/latlngaltitude";
 import { PlacesService } from "./places/places-service/places-service";
+import { PlacesServiceStatus } from "./places/places-service/constants";
 import { DirectionsService } from "./routes/directions-service/directions-service";
 import { Geocoder } from "./places/geocoder/geocoder";
 import { Autocomplete } from "./places/autocomplete";
@@ -95,6 +96,7 @@ const initialize = function (): void {
         Autocomplete: Autocomplete,
         SearchBox: SearchBox,
         PlacesService,
+        PlacesServiceStatus,
         AutocompleteService,
         AutocompleteSessionToken,
       },

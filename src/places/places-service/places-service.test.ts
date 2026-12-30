@@ -26,6 +26,24 @@ test("register mocks", () => {
   expect(placesService).toBeTruthy();
 });
 
+test("exposes the PlacesServiceStatus constants", () => {
+  expect(google.maps.places.PlacesServiceStatus).toEqual({
+    INVALID_REQUEST: "INVALID_REQUEST",
+    NOT_FOUND: "NOT_FOUND",
+    OK: "OK",
+    OVER_QUERY_LIMIT: "OVER_QUERY_LIMIT",
+    REQUEST_DENIED: "REQUEST_DENIED",
+    UNKNOWN_ERROR: "UNKNOWN_ERROR",
+    ZERO_RESULTS: "ZERO_RESULTS",
+  });
+});
+
+test("includes PlacesServiceStatus when importing the places library", async () => {
+  await expect(google.maps.importLibrary("places")).resolves.toMatchObject({
+    PlacesServiceStatus: { OK: "OK" },
+  });
+});
+
 test("places service is mocked", () => {
   const placesService = new google.maps.places.PlacesService(null);
 
